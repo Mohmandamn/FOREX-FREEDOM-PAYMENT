@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forex Freedom - Secure Payment</title>
+    <style>
+        :root { --primary: #0052cc; --success: #25d366; --dark: #1c1e21; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: white; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; color: #333; padding: 30px; border-radius: 20px; max-width: 450px; width: 100%; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); text-align: center; }
+        
+        .timer-box { background: #fee2e2; color: #dc2626; padding: 10px; border-radius: 8px; font-weight: bold; margin-bottom: 20px; border: 1px solid #fecaca; }
+        
+        h1 { color: var(--primary); margin: 0; font-size: 24px; }
+        .subtitle { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+
+        .bank-details { background: #f1f5f9; padding: 20px; border-radius: 12px; text-align: left; position: relative; border: 1px solid #e2e8f0; }
+        .bank-details p { margin: 5px 0; font-size: 14px; color: #475569; }
+        .acc-no { font-size: 20px; font-weight: 800; color: var(--dark); display: block; margin: 5px 0; }
+        
+        .copy-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+
+        .upload-area { margin: 25px 0; text-align: left; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; }
+        input[type="file"] { width: 100%; border: 2px dashed #cbd5e1; padding: 15px; border-radius: 10px; box-sizing: border-box; }
+
+        .pay-btn { background: var(--success); color: white; border: none; width: 100%; padding: 18px; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .pay-btn:hover { background: #128c7e; transform: scale(1.02); }
+        
+        .footer-text { font-size: 12px; color: #94a3b8; margin-top: 20px; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="timer-box">Offer expires in: <span id="timer">15:00</span></div>
+    
+    <h1>Forex Freedom</h1>
+    <p class="subtitle">Complete payment to join the elite traders</p>
+
+    <div class="bank-details">
+        <p>First Bank</p>
+        <span class="acc-no" id="accNo">3208969232</span>
+        <p><strong>Muhammad Auwal Muhammad</strong></p>
+        <button class="copy-btn" onclick="copyAccount()">Copy</button>
+    </div>
+
+    <div class="upload-area">
+        <label>Step 1: Upload Transfer Receipt</label>
+        <input type="file" id="receiptFile" accept="image/*">
+    </div>
+
+    <button class="pay-btn" onclick="processOrder()">Step 2: Verify on WhatsApp</button>
+
+    <p class="footer-text">Secure Transaction • 24/7 Support • Instant Access after verification</p>
+</div>
+
+<script>
+    // 1. Countdown Timer Logic
+    let time = 900; // 15 minutes in seconds
+    const timerElement = document.getElementById('timer');
+
+    setInterval(() => {
+        let minutes = Math.floor(time / 60);
+        let seconds = time % 60;
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+        timerElement.innerHTML = `${minutes}:${seconds}`;
+        if (time > 0) time--;
+    }, 1000);
+
+    // 2. Copy to Clipboard Logic
+    function copyAccount() {
+        const accNo = document.getElementById('accNo').innerText;
+        navigator.clipboard.writeText(accNo);
+        alert("Account number copied to clipboard!");
+    }
+
+    // 3. Validation & Redirect Logic
+    function processOrder() {
+        const file = document.getElementById('receiptFile').files.length;
+        if (file === 0) {
+            alert("Please upload your payment receipt screenshot first.");
+            return;
+        }
+
+        const phone = "2349032367043";
+        const text = encodeURIComponent("Hello Forex Freedom, I just sent the Naira payment to Muhammad Auwal Muhammad's First Bank account. Here is my receipt.");
+        window.location.href = `https://wa.me/${phone}?text=${text}`;
+    }
+</script>
+
+</body>
+</html>
